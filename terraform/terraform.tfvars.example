@@ -1,0 +1,19 @@
+terraform {
+  required_version = ">= 1.0"
+}
+
+# ─── Set your Oracle Cloud details here ───
+# Delete the "changeme" and fill in from Oracle Cloud Console
+
+tenancy_ocid    = "ocid1.tenancy.oc1..changeme"
+user_ocid       = "ocid1.user.oc1..changeme"
+fingerprint     = "aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99"
+private_key_path = "~/.oci/oci_api_key.pem"
+ssh_public_key   = "~/.ssh/id_rsa.pub"
+region           = "us-ashburn-1"
+
+# Optional: customize VM
+vm_name       = "free-vps"
+vm_ocpus      = 4
+vm_memory_gb  = 24
+boot_volume_gb = 200

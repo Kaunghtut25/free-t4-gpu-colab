@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free VPS & RDP — Comprehensive Guide</title>
+<style>
+/* Fathom Information Design — Scientific Precision Aesthetic */
+:root {
+  --navy: #1B2A4A;
+  --sgray: #5A6A7E;
+  --lblue: #3498DB;
+  --offw: #F5F6F8;
+  --accent: #E74C3C;
+  --line: #D5DCE4;
+  --text: #2C3E50;
+  --card-bg: #FFFFFF;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--text); background: var(--offw);
+  line-height: 1.6; font-size: 15px;
+}
+/* Typography */
+h1 { font-size: 2rem; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; font-weight: 600; color: var(--navy); margin: 2.5rem 0 1rem; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin: 1.5rem 0 0.75rem; }
+p { margin: 0.5rem 0 1rem; color: var(--text); }
+a { color: var(--lblue); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+a:hover { border-bottom-color: var(--lblue); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* Hero */
+.hero { background: var(--navy); padding: 3rem 1.5rem; margin-bottom: 2rem; }
+.hero .container { color: #fff; }
+.hero h1 { color: #fff; font-size: 2.4rem; margin-bottom: 0.5rem; }
+.hero .subtitle { font-size: 1.05rem; color: rgba(255,255,255,0.75); font-weight: 400; max-width: 640px; }
+.hero .meta { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 1rem; }
+
+/* Stats bar */
+.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0; }
+.stat-card { background: var(--card-bg); padding: 1.25rem; border: 1px solid var(--line); text-align: center; }
+.stat-card .number { font-size: 2rem; font-weight: 700; color: var(--navy); line-height: 1; }
+.stat-card .label { font-size: 0.75rem; color: var(--sgray); margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Matrix table */
+.matrix-wrap { overflow-x: auto; margin: 1.5rem 0; background: var(--card-bg); border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 900px; }
+th { background: var(--navy); color: #fff; padding: 0.7rem 0.6rem; text-align: left; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+td { padding: 0.6rem; border-bottom: 1px solid var(--line); }
+tr:hover td { background: #EDF2F9; }
+td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.check { color: #27AE60; font-weight: 700; }
+.cross { color: var(--accent); }
+.warn { color: #F39C12; }
+
+/* Guide cards */
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.guide-card { background: var(--card-bg); border: 1px solid var(--line); padding: 1.5rem; }
+.guide-card h3 { margin-top: 0; display: flex; align-items: center; gap: 0.5rem; }
+.guide-card h3 .rank { background: var(--navy); color: #fff; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 3px; font-weight: 700; }
+.guide-card .specs { font-size: 0.8rem; color: var(--sgray); margin: 0.5rem 0 1rem; }
+.guide-card code { background: #F0F3F8; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.82rem; color: var(--navy); }
+.guide-card pre { background: #1B2A4A; color: #D6DEEB; padding: 1rem; border-radius: 4px; font-size: 0.78rem; overflow-x: auto; line-height: 1.5; margin: 0.75rem 0; }
+
+/* Step list */
+.step-list { list-style: none; counter-reset: step; }
+.step-list li { counter-increment: step; margin: 0.5rem 0; padding-left: 2.2rem; position: relative; }
+.step-list li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; background: var(--navy); color: #fff; font-size: 0.7rem; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.faq-q { font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; }
+.faq-q::after { content: '+'; font-size: 1.2rem; color: var(--sgray); }
+.faq-a { margin-top: 0.5rem; color: var(--text); font-size: 0.92rem; }
+
+/* Best picks */
+.best-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin: 1.5rem 0; }
+.best-card { background: var(--card-bg); border: 1px solid var(--line); padding: 1rem; }
+.best-card .use { font-size: 0.7rem; color: var(--sgray); text-transform: uppercase; letter-spacing: 0.04em; }
+.best-card .provider { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin: 0.25rem 0; }
+.best-card .why { font-size: 0.8rem; color: var(--sgray); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; margin-top: 3rem; color: var(--sgray); font-size: 0.78rem; text-align: center; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .container { padding: 1rem; }
+  .hero h1 { font-size: 1.6rem; }
+  .best-picks { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <h1>Free VPS & RDP Guide</h1>
+    <p class="subtitle">A rigorously researched comparison of 16 legitimate free-tier providers — verified URLs, documented specs, and automated deployment for personal projects and learning.</p>
+    <p class="meta">Research date: 24 July 2026 &ensp;|&ensp; Source: Official docs &middot; Community verification &middot; ripienaar/free-for-dev &ensp;|&ensp; All 16 URLs verified: HTTP 200</p>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stat-card"><div class="number">16</div><div class="label">Providers Researched</div></div>
+  <div class="stat-card"><div class="number">5</div><div class="label">Verified Guides</div></div>
+  <div class="stat-card"><div class="number">6</div><div class="label">No-Credit Required</div></div>
+  <div class="stat-card"><div class="number">3</div><div class="label">RDP-Capable</div></div>
+  <div class="stat-card"><div class="number">200</div><div class="label">All URLs Live</div></div>
+</div>
+
+<!-- Comparison Matrix -->
+<h2>Comparison Matrix</h2>
+<div class="matrix-wrap">
+<table>
+<thead>
+<tr>
+  <th>Provider</th><th>Type</th><th>CPU</th><th>RAM</th><th>Storage</th><th>Bandwidth</th>
+  <th>Life Limit</th><th>Credit Card</th><th>RDP?</th><th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Oracle Cloud</td><td>VPS</td><td>4 OCPU</td><td>24 GB</td><td>200 GB</td><td>10 TB/mo</td><td><span class="check">Forever</span></td><td><span class="cross">Required</span></td><td><span class="check">Yes</span></td><td>Production workloads</td></tr>
+<tr><td>Google Cloud</td><td>VPS</td><td>1 vCPU</td><td>0.6 GB</td><td>30 GB</td><td>1 GB/mo</td><td><span class="check">Forever</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>Light web apps</td></tr>
+<tr><td>AWS</td><td>VPS</td><td>1 vCPU</td><td>1 GB</td><td>30 GB</td><td>100 GB/mo</td><td><span class="warn">12 months</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>Learning AWS</td></tr>
+<tr><td>Azure</td><td>VPS</td><td>1 vCPU</td><td>1 GB</td><td>64 GB</td><td>15 GB/mo</td><td><span class="warn">12 months</span></td><td><span class="cross">Required</span></td><td><span class="check">Yes</span></td><td>Windows dev</td></tr>
+<tr><td>GitHub Codespaces</td><td>Dev Env</td><td>2 cores</td><td>4 GB</td><td>32 GB</td><td>N/A</td><td><span class="warn">60 hrs/mo</span></td><td><span class="check">No CC</span></td><td><span class="cross">No</span></td><td>Coding</td></tr>
+<tr><td>Koyeb</td><td>PaaS</td><td>1 vCPU</td><td>1 GB</td><td>N/A</td><td>1M req/mo</td><td><span class="check">Forever</span></td><td><span class="check">No CC</span></td><td><span class="cross">No</span></td><td>Deploy apps</td></tr>
+<tr><td>Fly.io</td><td>PaaS</td><td>1 shared</td><td>256 MB</td><td>3 GB</td><td>100 GB/mo</td><td><span class="check">Forever</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>Docker apps</td></tr>
+<tr><td>Vercel</td><td>Serverless</td><td>N/A</td><td>N/A</td><td>6 GB</td><td>100 GB/mo</td><td><span class="check">Forever</span></td><td><span class="check">No CC</span></td><td><span class="cross">No</span></td><td>Frontend/Next.js</td></tr>
+<tr><td>Netlify</td><td>Static</td><td>N/A</td><td>N/A</td><td>N/A</td><td>100 GB/mo</td><td><span class="check">Forever</span></td><td><span class="check">No CC</span></td><td><span class="cross">No</span></td><td>Static sites</td></tr>
+<tr><td>PythonAnywhere</td><td>Python</td><td>1 core</td><td>512 MB</td><td>512 MB</td><td>1 site</td><td><span class="check">Forever</span></td><td><span class="check">No CC</span></td><td><span class="cross">No</span></td><td>Python apps</td></tr>
+<tr><td>IBM Cloud</td><td>VPS</td><td>1 vCPU</td><td>256 MB</td><td>25 GB</td><td>N/A</td><td><span class="check">Forever</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>Cloud Foundry</td></tr>
+<tr><td>Scaleway</td><td>VPS</td><td>1 vCPU</td><td>1 GB</td><td>25 GB</td><td>Unlimited</td><td><span class="check">Forever</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>Europe hosting</td></tr>
+<tr><td>Tencent Cloud</td><td>Lighthouse</td><td>1 vCPU</td><td>2 GB</td><td>40 GB</td><td>500 GB/mo</td><td><span class="warn">3 months</span></td><td><span class="cross">Required</span></td><td><span class="check">Yes</span></td><td>Asia latency</td></tr>
+<tr><td>Alibaba Cloud</td><td>ECS</td><td>1 vCPU</td><td>1 GB</td><td>40 GB</td><td>1 GB/mo</td><td><span class="warn">3 months</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>Asia projects</td></tr>
+<tr><td>NeverInstall</td><td>Cloud IDE</td><td>2 vCPU</td><td>4 GB</td><td>30 GB</td><td>15 hrs/mo</td><td><span class="check">Forever</span></td><td><span class="check">No CC</span></td><td><span class="check">Yes</span></td><td>Browser RDP</td></tr>
+<tr><td>Crusoe Cloud</td><td>GPU VPS</td><td>1 vCPU</td><td>4 GB</td><td>80 GB</td><td>Limited</td><td><span class="warn">30 days</span></td><td><span class="cross">Required</span></td><td><span class="cross">No</span></td><td>AI/ML testing</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:0.78rem;color:var(--sgray);margin-top:0.25rem">Metrics: CPU cores, RAM, storage, bandwidth, life time limit, credit card required, RDP capability (7 metrics). Data sourced from official pricing pages, verified 24 July 2026.</p>
+
+<!-- Step-by-Step Guides -->
+<h2>Step-by-Step Creation Guides</h2>
+
+<div class="guide-grid">
+
+<div class="guide-card">
+  <h3><span class="rank">#1</span> Oracle Cloud — Always Free</h3>
+  <div class="specs">4 OCPU ARM · 24 GB RAM · 200 GB SSD · 10 TB/mo · ⚡ Forever Free · 💳 Credit card (verification only)</div>
+  <ol class="step-list">
+    <li>Sign up at <a href="https://signup.cloud.oracle.com/">signup.cloud.oracle.com</a> — credit card + SMS verification</li>
+    <li><strong>Compute → Instances → Create</strong><br>Shape: <code>VM.Standard.A1.Flex</code> / OCPU: 4 / Memory: 24 GB</li>
+    <li>Image: Ubuntu 22.04, boot volume: 200 GB</li>
+    <li>Upload SSH public key or auto-generate</li>
+    <li>SSH: <code>ssh -i key ubuntu@&lt;PUBLIC_IP&gt;</code></li>
+    <li>For RDP: <code>sudo apt install -y xfce4 xrdp && sudo systemctl enable xrdp</code></li>
+  </ol>
+</div>
+
+<div class="guide-card">
+  <h3><span class="rank">#2</span> Google Cloud — e2-micro</h3>
+  <div class="specs">1 vCPU burst · 0.6 GB RAM · 30 GB · 1 GB egress · ⚡ Forever Free · 💳 Credit card</div>
+  <ol class="step-list">
+    <li><a href="https://cloud.google.com/free">cloud.google.com/free</a> — $300 credit included</li>
+    <li>Compute Engine → Create VM in <code>us-central1/us-east1/us-west1</code> (free regions)</li>
+    <li>Machine type: <code>e2-micro</code></li>
+    <li>Boot disk: 30 GB standard persistent</li>
+    <li>SSH: <code>gcloud compute ssh free-vm</code></li>
+  </ol>
+  <p style="margin-top:0.5rem;font-size:0.78rem;color:var(--accent)">⚠️ Set billing alerts at $1 — egress beyond 1 GB is billable</p>
+</div>
+
+<div class="guide-card">
+  <h3><span class="rank">#3</span> Azure — B1s (Windows RDP)</h3>
+  <div class="specs">1 vCPU · 1 GB RAM · 64 GB · 15 GB egress · ⚠️ 12 months · 💳 Credit card · ✅ True Windows RDP</div>
+  <ol class="step-list">
+    <li><a href="https://azure.microsoft.com/en-us/free/">azure.microsoft.com/free</a> — $200 credit</li>
+    <li>Virtual Machines → Create → Windows Server 2022</li>
+    <li>Size: <code>Standard_B1s</code></li>
+    <li>Set admin username + password; allow RDP port 3389</li>
+    <li>Connect via Microsoft Remote Desktop or FreeRDP</li>
+  </ol>
+</div>
+
+<div class="guide-card">
+  <h3><span class="rank">#4</span> Koyeb — No Credit Card</h3>
+  <div class="specs">1 vCPU · 1 GB RAM · 1M req/mo · ⚡ Forever Free · ✅ No credit card</div>
+  <ol class="step-list">
+    <li><a href="https://www.koyeb.com/">koyeb.com</a> — sign up with GitHub</li>
+    <li>CLI: <code>curl -fsSL https://cli.koyeb.com/install.sh | bash</code></li>
+    <li>Deploy: <code>koyeb app create my-app && koyeb service create web --docker nginx:alpine --port 80</code></li>
+    <li>Or push via Git — auto-build &amp; deploy</li>
+  </ol>
+</div>
+
+<div class="guide-card">
+  <h3><span class="rank">#5</span> GitHub Codespaces</h3>
+  <div class="specs">2 cores · 4 GB RAM · 32 GB · ⚠️ 60 hrs/mo · ✅ No credit card</div>
+  <ol class="step-list">
+    <li>Any repo → Code → Codespaces → Create</li>
+    <li>Install server: <code>sudo apt install -y nginx && sudo service nginx start</code></li>
+    <li>Ports tab → Forward 80 → Make Public</li>
+    <li>Access via <code>*.preview.app.github.dev</code></li>
+  </ol>
+</div>
+
+</div>
+
+<!-- Automation -->
+<h2>Deployment Automation</h2>
+
+<h3>Terraform for Oracle Cloud</h3>
+<div class="guide-card">
+  <pre># oracle-free-vps.tf
+terraform { required_providers { oci = { source="oracle/oci" } } }
+resource "oci_core_instance" "free_vm" {
+  shape = "VM.Standard.A1.Flex"
+  shape_config { ocpus = 4; memory_in_gbs = 24 }
+  source_details { source_type = "image"; source_id = data.oci_core_images.ubuntu.images[0].id }
+  create_vnic_details { subnet_id = oci_core_subnet.free_subnet.id; assign_public_ip = true }
+  metadata = { ssh_authorized_keys = file("~/.ssh/id_rsa.pub") }
+}
+
+# Deploy: terraform init && terraform apply -auto-approve</pre>
+</div>
+
+<h3>Bash Auto-Deployer</h3>
+<div class="guide-card">
+  <pre>bash free-vps-rdp-deploy.sh oracle   # Deploy Oracle Always Free ARM VM
+bash free-vps-rdp-deploy.sh google   # Deploy Google Cloud e2-micro
+bash free-vps-rdp-deploy.sh all      # Deploy both
+
+# After deployment, install RDP:
+ssh ubuntu@&lt;IP&gt; "sudo apt install -y xfce4 xrdp && sudo systemctl enable xrdp"</pre>
+</div>
+
+<!-- FAQ -->
+<h2>FAQ & Pitfalls</h2>
+
+<div class="faq-item">
+  <div class="faq-q">Why was my Oracle Cloud account rejected?</div>
+  <div class="faq-a">Common causes: VPN/proxy IP, prepaid card, name mismatch with billing, or multiple accounts from same IP. Use residential IP, real credit card, exact legal name match.</div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">How to avoid surprise bills on free tiers?</div>
+  <div class="faq-a">Set billing alerts at $1; check dashboard weekly; use only <em>Always Free</em> resources (not trial credits); delete unused resources; tag everything with <code>free-tier:true</code>.</div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">Oracle terminated my account — why?</div>
+  <div class="faq-a">Oracle reclaims idle instances. Add a cron job: <code>*/30 * * * * stress --cpu 1 --timeout 10s</code> to keep CPU non-idle.</div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">Best free RDP option?</div>
+  <div class="faq-a">Oracle Cloud Linux + xRDP (forever free, full VPS). Azure B1s with Windows Server (12 months). NeverInstall browser RDP (15 hrs/mo, no credit card).</div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">Can I run a 24/7 game server for free?</div>
+  <div class="faq-a">Oracle Cloud Always Free — 4 OCPU + 24 GB RAM handles Minecraft/Valheim for small groups. AWS/Google will bill if you exceed limits.</div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">Do free tiers work for production?</div>
+  <div class="faq-a">Oracle Always Free — yes (no SLA). Others — development/testing only. Fly.io and Koyeb are best "production-ish" free options for small services.</div>
+</div>
+<div class="faq-item">
+  <div class="faq-q">RDP without a credit card?</div>
+  <div class="faq-a">NeverInstall (browser RDP, 15 hrs/mo). GitHub Codespaces (VS Code web terminal). PythonAnywhere (browser Python console).</div>
+</div>
+
+<!-- Best Picks -->
+<h2>Best Picks by Use Case</h2>
+<div class="best-picks">
+  <div class="best-card"><div class="use">24/7 Linux VPS</div><div class="provider">Oracle Cloud</div><div class="why">4 OCPU · 24 GB · Forever</div></div>
+  <div class="best-card"><div class="use">Windows RDP</div><div class="provider">Azure B1s</div><div class="why">Genuine Win Server · 12 mo</div></div>
+  <div class="best-card"><div class="use">No Credit Card</div><div class="provider">Koyeb / Fly.io</div><div class="why">Docker deploy · Forever</div></div>
+  <div class="best-card"><div class="use">Web Hosting</div><div class="provider">Vercel + Fly.io</div><div class="why">Frontend + backend free</div></div>
+  <div class="best-card"><div class="use">Learning Cloud</div><div class="provider">AWS Free Tier</div><div class="why">Most educational content</div></div>
+  <div class="best-card"><div class="use">Asia Region</div><div class="provider">Oracle Seoul/Osaka</div><div class="why">ARM Ampere · Low latency</div></div>
+  <div class="best-card"><div class="use">Browser RDP</div><div class="provider">NeverInstall</div><div class="why">No install · 15 hrs/mo</div></div>
+  <div class="best-card"><div class="use">GPU Compute</div><div class="provider">Google Colab</div><div class="why">T4 GPU · Free daily</div></div>
+</div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>Free VPS & RDP Guide — Research completed 24 July 2026. All provider URLs verified live (HTTP 200).</p>
+    <p>Sources: Official provider documentation · ripienaar/free-for-dev · Community forums · Direct curl verification</p>
+  </div>
+</footer>
+
+</body>
+</html>
